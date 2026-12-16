@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match version $version"; exit 1; }
+      - run: xvfb-run -a npm test
+      # Waydroid is Linux-only, so only Linux builds are published; the extension
+      # never installs on Windows or macOS.
+      - name: Package
+        run: |
+          for target in linux-x64 linux-arm64 linux-armhf; do
+            npx vsce package --target "$target" --out "waydroid-tools-$target.vsix"
+          done
+      - name: Publish to the Visual Studio Marketplace
+        run: |
+          for file in waydroid-tools-*.vsix; do npx vsce publish --packagePath "$file"; done
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      - name: Publish to Open VSX
+        run: |
+          for file in waydroid-tools-*.vsix; do npx ovsx publish "$file"; done
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      - name: Attach the packages to a GitHub release
+        run: gh release create "$GITHUB_REF_NAME" waydroid-tools-*.vsix --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}

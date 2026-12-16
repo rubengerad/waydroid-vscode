@@ -1,0 +1,704 @@
+{
+  "name": "waydroid-tools",
+  "displayName": "Waydroid Tools",
+  "description": "Run, control and debug Android apps on Waydroid from VS Code: session control, adb, app manager, logcat and device controls.",
+  "version": "0.2.0",
+  "publisher": "on2ai",
+  "license": "MIT",
+  "author": {
+    "name": "On2Ai Systems",
+    "url": "https://on2ai.org"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1e2a38",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rubengerad/waydroid-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rubengerad/waydroid-vscode/issues"
+  },
+  "homepage": "https://github.com/rubengerad/waydroid-vscode#readme",
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "waydroid",
+    "android",
+    "adb",
+    "emulator",
+    "logcat",
+    "apk",
+    "linux"
+  ],
+  "pricing": "Free",
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=20"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Paths to the waydroid and adb programs are only read from user settings in untrusted workspaces.",
+      "restrictedConfigurations": [
+        "waydroid.waydroidPath",
+        "waydroid.adbPath"
+      ]
+    }
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "waydroid.startSession",
+        "title": "Start Session",
+        "category": "Waydroid",
+        "icon": "$(play)"
+      },
+      {
+        "command": "waydroid.stopSession",
+        "title": "Stop Session",
+        "category": "Waydroid",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "waydroid.restartSession",
+        "title": "Restart Session",
+        "category": "Waydroid",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "waydroid.freeze",
+        "title": "Freeze Container",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.unfreeze",
+        "title": "Unfreeze Container",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.showFullUi",
+        "title": "Show Full UI",
+        "category": "Waydroid",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "waydroid.connectAdb",
+        "title": "Connect adb",
+        "category": "Waydroid",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "waydroid.checkSetup",
+        "title": "Check Setup",
+        "category": "Waydroid",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "waydroid.showMenu",
+        "title": "Show Actions",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.showLog",
+        "title": "Show Extension Log",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.installApk",
+        "title": "Install APK on Waydroid…",
+        "category": "Waydroid",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "waydroid.apk.installAndLaunch",
+        "title": "Install and Launch on Waydroid",
+        "category": "Waydroid",
+        "icon": "$(play)"
+      },
+      {
+        "command": "waydroid.refreshApps",
+        "title": "Refresh Apps",
+        "category": "Waydroid",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "waydroid.app.launch",
+        "title": "Launch",
+        "category": "Waydroid",
+        "icon": "$(play)"
+      },
+      {
+        "command": "waydroid.app.stop",
+        "title": "Force Stop",
+        "category": "Waydroid",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "waydroid.app.clearData",
+        "title": "Clear Data…",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.app.uninstall",
+        "title": "Uninstall…",
+        "category": "Waydroid",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "waydroid.app.logcat",
+        "title": "Show Logcat for App",
+        "category": "Waydroid",
+        "icon": "$(output)"
+      },
+      {
+        "command": "waydroid.app.copyPackageName",
+        "title": "Copy Package Name",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.logcat.show",
+        "title": "Show Logcat",
+        "category": "Waydroid",
+        "icon": "$(output)"
+      },
+      {
+        "command": "waydroid.logcat.stop",
+        "title": "Stop Logcat",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.logcat.clear",
+        "title": "Clear Logcat",
+        "category": "Waydroid",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "waydroid.key.home",
+        "title": "Home",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.key.back",
+        "title": "Back",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.key.recents",
+        "title": "Recent Apps",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.key.volumeUp",
+        "title": "Volume Up",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.key.volumeDown",
+        "title": "Volume Down",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.inputText",
+        "title": "Type Text…",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.openUrl",
+        "title": "Open URL or Deep Link…",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.screenshot",
+        "title": "Take Screenshot",
+        "category": "Waydroid",
+        "icon": "$(device-camera)"
+      },
+      {
+        "command": "waydroid.toggleDarkMode",
+        "title": "Toggle Dark Mode",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.setFontScale",
+        "title": "Set Font Scale…",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.setRotation",
+        "title": "Set Rotation…",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.battery",
+        "title": "Simulate Battery…",
+        "category": "Waydroid"
+      },
+      {
+        "command": "waydroid.toggleMultiWindow",
+        "title": "Toggle Multi-Window Mode",
+        "category": "Waydroid"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "waydroid",
+          "title": "Waydroid",
+          "icon": "media/activitybar.svg"
+        }
+      ]
+    },
+    "views": {
+      "waydroid": [
+        {
+          "id": "waydroid.apps",
+          "name": "Apps",
+          "icon": "media/activitybar.svg"
+        },
+        {
+          "id": "waydroid.controls",
+          "name": "Controls",
+          "icon": "media/activitybar.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "waydroid.apps",
+        "contents": "The Waydroid session is not running.\n[Start Session](command:waydroid.startSession)\nIf it will not start, check your setup.\n[Check Setup](command:waydroid.checkSetup)",
+        "when": "waydroid.state != running && waydroid.state != frozen"
+      },
+      {
+        "view": "waydroid.apps",
+        "contents": "No apps found.\n[Install APK…](command:waydroid.installApk)\n[Refresh](command:waydroid.refreshApps)",
+        "when": "waydroid.state == running || waydroid.state == frozen"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "waydroid.installApk",
+          "when": "view == waydroid.apps",
+          "group": "navigation@1"
+        },
+        {
+          "command": "waydroid.refreshApps",
+          "when": "view == waydroid.apps",
+          "group": "navigation@2"
+        },
+        {
+          "command": "waydroid.startSession",
+          "when": "view == waydroid.controls && waydroid.state != running && waydroid.state != frozen",
+          "group": "navigation@1"
+        },
+        {
+          "command": "waydroid.stopSession",
+          "when": "view == waydroid.controls && (waydroid.state == running || waydroid.state == frozen)",
+          "group": "navigation@1"
+        },
+        {
+          "command": "waydroid.showFullUi",
+          "when": "view == waydroid.controls",
+          "group": "navigation@2"
+        },
+        {
+          "command": "waydroid.checkSetup",
+          "when": "view == waydroid.controls",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "waydroid.app.launch",
+          "when": "view == waydroid.apps && viewItem == waydroidApp",
+          "group": "inline@1"
+        },
+        {
+          "command": "waydroid.app.logcat",
+          "when": "view == waydroid.apps && viewItem == waydroidApp",
+          "group": "inline@2"
+        },
+        {
+          "command": "waydroid.app.launch",
+          "when": "view == waydroid.apps && viewItem == waydroidApp",
+          "group": "1_run@1"
+        },
+        {
+          "command": "waydroid.app.stop",
+          "when": "view == waydroid.apps && viewItem == waydroidApp",
+          "group": "1_run@2"
+        },
+        {
+          "command": "waydroid.app.logcat",
+          "when": "view == waydroid.apps && viewItem == waydroidApp",
+          "group": "1_run@3"
+        },
+        {
+          "command": "waydroid.app.copyPackageName",
+          "when": "view == waydroid.apps && viewItem == waydroidApp",
+          "group": "2_info@1"
+        },
+        {
+          "command": "waydroid.app.clearData",
+          "when": "view == waydroid.apps && viewItem == waydroidApp",
+          "group": "3_danger@1"
+        },
+        {
+          "command": "waydroid.app.uninstall",
+          "when": "view == waydroid.apps && viewItem == waydroidApp",
+          "group": "3_danger@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "waydroid.apk.installAndLaunch",
+          "when": "resourceExtname == .apk",
+          "group": "navigation@98"
+        },
+        {
+          "command": "waydroid.installApk",
+          "when": "resourceExtname == .apk",
+          "group": "navigation@99"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "waydroid.app.launch",
+          "when": "false"
+        },
+        {
+          "command": "waydroid.app.stop",
+          "when": "false"
+        },
+        {
+          "command": "waydroid.app.clearData",
+          "when": "false"
+        },
+        {
+          "command": "waydroid.app.uninstall",
+          "when": "false"
+        },
+        {
+          "command": "waydroid.app.logcat",
+          "when": "false"
+        },
+        {
+          "command": "waydroid.app.copyPackageName",
+          "when": "false"
+        },
+        {
+          "command": "waydroid.freeze",
+          "when": "waydroid.state == running"
+        },
+        {
+          "command": "waydroid.unfreeze",
+          "when": "waydroid.state == frozen"
+        },
+        {
+          "command": "waydroid.apk.installAndLaunch",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Waydroid",
+      "properties": {
+        "waydroid.waydroidPath": {
+          "type": "string",
+          "default": "waydroid",
+          "scope": "machine",
+          "markdownDescription": "Path to the `waydroid` program."
+        },
+        "waydroid.adbPath": {
+          "type": "string",
+          "default": "adb",
+          "scope": "machine",
+          "markdownDescription": "Path to the `adb` program (Android platform-tools)."
+        },
+        "waydroid.adbPort": {
+          "type": "integer",
+          "default": 5555,
+          "minimum": 1,
+          "maximum": 65535,
+          "markdownDescription": "Port adb uses to reach the Waydroid container."
+        },
+        "waydroid.autoConnectAdb": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Connect adb automatically whenever the Waydroid session is running."
+        },
+        "waydroid.pollInterval": {
+          "type": "integer",
+          "default": 3000,
+          "minimum": 1000,
+          "markdownDescription": "How often, in milliseconds, to check the session state while the window is focused. Checks slow down when VS Code is in the background."
+        },
+        "waydroid.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show the Waydroid session state in the status bar."
+        },
+        "waydroid.session.waylandDisplay": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Wayland display to start sessions on, such as `wayland-1` or an absolute socket path. Leave empty to use `WAYLAND_DISPLAY`. On X11 this is also the socket name the nested weston gets (default `wayland-waydroid`)."
+        },
+        "waydroid.session.nestedCompositor": {
+          "type": "string",
+          "default": "weston",
+          "enum": [
+            "weston",
+            "off"
+          ],
+          "enumDescriptions": [
+            "On an X11 desktop with no Wayland compositor, start weston in a window and run the session inside it.",
+            "Never start a compositor; the session fails when no Wayland socket exists."
+          ],
+          "scope": "machine",
+          "markdownDescription": "What to do when no Wayland compositor is running, as on an X11 desktop. `weston` needs the `weston` package (`sudo apt install weston`)."
+        },
+        "waydroid.session.nestedWindowSize": {
+          "type": "string",
+          "default": "1280x800",
+          "pattern": "^\\d{3,5}x\\d{3,5}$",
+          "scope": "machine",
+          "markdownDescription": "Size of the nested weston window, as `WIDTHxHEIGHT`."
+        },
+        "waydroid.logcat.minLevel": {
+          "type": "string",
+          "default": "V",
+          "enum": [
+            "V",
+            "D",
+            "I",
+            "W",
+            "E",
+            "F"
+          ],
+          "enumItemLabels": [
+            "Verbose",
+            "Debug",
+            "Info",
+            "Warning",
+            "Error",
+            "Fatal"
+          ],
+          "markdownDescription": "Lowest logcat level to show."
+        },
+        "waydroid.screenshot.folder": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Folder for screenshots. Supports `${workspaceFolder}`. Leave empty to be asked each time."
+        }
+      }
+    },
+    "debuggers": [
+      {
+        "type": "waydroid",
+        "label": "Waydroid",
+        "languages": [
+          "java",
+          "kotlin",
+          "dart",
+          "javascript",
+          "typescript"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [],
+            "properties": {
+              "package": {
+                "type": "string",
+                "description": "Application id of the app, e.g. com.example.app. Detected from build.gradle when omitted."
+              },
+              "apk": {
+                "type": "string",
+                "description": "APK to install. When omitted, the newest APK under a build 'outputs' folder is used."
+              },
+              "activity": {
+                "type": "string",
+                "description": "Activity to start, e.g. .MainActivity. When omitted, the app's launcher activity is started."
+              },
+              "install": {
+                "type": "boolean",
+                "default": true,
+                "description": "Install the APK before launching."
+              },
+              "clearData": {
+                "type": "boolean",
+                "default": false,
+                "description": "Clear the app's data before launching."
+              },
+              "stopOnExit": {
+                "type": "boolean",
+                "default": true,
+                "description": "Force-stop the app when the debug session ends."
+              },
+              "logcat": {
+                "type": "boolean",
+                "default": true,
+                "description": "Stream the app's logcat to the Debug Console."
+              },
+              "logLevel": {
+                "type": "string",
+                "enum": [
+                  "V",
+                  "D",
+                  "I",
+                  "W",
+                  "E",
+                  "F"
+                ],
+                "description": "Lowest logcat level to show. Defaults to the waydroid.logcat.minLevel setting."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "waydroid",
+            "request": "launch",
+            "name": "Run on Waydroid"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Waydroid: Run app",
+            "description": "Build, install and launch an app on Waydroid",
+            "body": {
+              "type": "waydroid",
+              "request": "launch",
+              "name": "Run on Waydroid",
+              "preLaunchTask": "${1:build}",
+              "package": "${2:com.example.app}"
+            }
+          }
+        ]
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "gettingStarted",
+        "title": "Get started with Waydroid Tools",
+        "description": "Set up Waydroid and run your first app from VS Code.",
+        "steps": [
+          {
+            "id": "install",
+            "title": "Install Waydroid and adb",
+            "description": "Install Waydroid, initialize it and install Android platform-tools (adb).\n[Open the Waydroid install guide](https://docs.waydro.id/usage/install-on-desktops)",
+            "media": {
+              "markdown": "walkthrough/install.md"
+            }
+          },
+          {
+            "id": "checkSetup",
+            "title": "Check your setup",
+            "description": "Check that Waydroid, its container service, Wayland and adb are ready.\n[Check Setup](command:waydroid.checkSetup)",
+            "media": {
+              "markdown": "walkthrough/check.md"
+            },
+            "completionEvents": [
+              "onCommand:waydroid.checkSetup"
+            ]
+          },
+          {
+            "id": "startSession",
+            "title": "Start a session",
+            "description": "Start Android. adb connects on its own once it has booted.\n[Start Session](command:waydroid.startSession)",
+            "media": {
+              "markdown": "walkthrough/session.md"
+            },
+            "completionEvents": [
+              "onContext:waydroid.state == running"
+            ]
+          },
+          {
+            "id": "runApp",
+            "title": "Run your app",
+            "description": "Add a Waydroid launch configuration, then press F5 to build, install and launch with logcat in the Debug Console.\n[Add Configuration](command:workbench.action.debug.configure)",
+            "media": {
+              "markdown": "walkthrough/run.md"
+            }
+          }
+        ]
+      }
+    ],
+    "languages": [
+      {
+        "id": "apk",
+        "aliases": [
+          "Android Package",
+          "APK"
+        ],
+        "extensions": [
+          ".apk"
+        ],
+        "icon": {
+          "light": "./media/apk-file.png",
+          "dark": "./media/apk-file.png"
+        }
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "waydroid.apkViewer",
+        "displayName": "Waydroid APK",
+        "selector": [
+          {
+            "filenamePattern": "*.apk"
+          }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "npm run check-types && npm run lint && node esbuild.mjs --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "compile-tests": "tsc -p . --outDir out",
+    "pretest": "npm run compile-tests && node esbuild.mjs",
+    "test": "npm run test:unit && vscode-test",
+    "test:unit": "mocha \"out/test/unit/**/*.test.js\"",
+    "vsix": "vsce package --target linux-x64"
+  },
+  "dependencies": {
+    "@vscode/debugadapter": "^1.68.0",
+    "@vscode/debugprotocol": "^1.68.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.0",
+    "@types/vscode": "~1.95.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.0.0",
+    "mocha": "^12.0.3",
+    "ovsx": "^1.5.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
