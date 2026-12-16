@@ -4,7 +4,7 @@ All notable changes to this extension are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-16
 
 ### Added
 
@@ -15,7 +15,7 @@ All notable changes to this extension are documented here. The format follows
 - **Install and Launch on Waydroid** in the Explorer context menu for `.apk` files.
 - A clear error when an APK needs a newer Android version than Waydroid runs.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - Not published
 
 ### Added
 
