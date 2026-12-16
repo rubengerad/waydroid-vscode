@@ -41,5 +41,6 @@ with plain Mocha. Keep it that way.
 
 1. Update `version` in `package.json` and move the changelog entries under a version heading.
 2. Commit, then tag: `git tag v0.1.0 && git push --tags`.
-3. The release workflow publishes to the Visual Studio Marketplace and Open VSX. It needs the
-   `VSCE_PAT` and `OVSX_PAT` repository secrets.
+3. The release workflow attaches the Linux `.vsix` packages to a GitHub release. It also publishes
+   to the Visual Studio Marketplace and Open VSX when the `VSCE_PAT` and `OVSX_PAT` repository
+   secrets are set; without them those steps are skipped.

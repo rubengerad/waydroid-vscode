@@ -14,6 +14,18 @@ Run, control and inspect Android apps on [Waydroid](https://waydro.id) without l
 - **Device controls.** Home, Back, Recents, volume, typing text, opening URLs and deep links, dark mode, font scale, rotation, battery simulation, screenshots and multi-window mode.
 - **Run with F5.** A `waydroid` launch type that installs your APK, launches the app and streams its logcat to the Debug Console. The session ends when the app exits.
 
+## Installation
+
+1. Download the `.vsix` for your machine from the [latest release](https://github.com/rubengerad/waydroid-vscode/releases/latest):
+   `linux-x64` for most PCs, `linux-arm64` for 64-bit ARM, `linux-armhf` for 32-bit ARM.
+2. Install it with **Extensions: Install from VSIX…** in the Command Palette, or from a terminal:
+
+   ```sh
+   code --install-extension waydroid-tools-linux-x64.vsix
+   ```
+
+Updates are not installed automatically: install a newer release the same way.
+
 ## Requirements
 
 - Linux with [Waydroid installed](https://docs.waydro.id/usage/install-on-desktops) and initialized (`sudo waydroid init`).
